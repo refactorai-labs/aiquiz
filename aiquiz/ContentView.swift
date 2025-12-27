@@ -1,21 +1,34 @@
-//
-//  ContentView.swift
-//  aiquiz
-//
-//  Created by Sandor Maraczy on 2025. 12. 26..
-//
-
 import SwiftUI
 
 struct ContentView: View {
+    @StateObject private var viewModel = QuizViewModel()
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        Group {
+            switch viewModel.state {
+            case .selecting:
+                TopicSelectionView(viewModel: viewModel)
+            case .loading:
+                LoadingView()
+            case .playing:
+                QuizView(viewModel: viewModel)
+            case .results:
+                ResultsView(viewModel: viewModel)
+            }
         }
-        .padding()
+        .animation(.easeInOut(duration: 0.3), value: viewModel.state)
+    }
+}
+
+struct LoadingView: View {
+    var body: some View {
+        VStack(spacing: 16) {
+            ProgressView()
+                .scaleEffect(1.5)
+            Text("Generating questions...")
+                .font(.subheadline)
+                .foregroundColor(.secondary)
+        }
     }
 }
 

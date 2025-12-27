@@ -1,0 +1,10 @@
+# Xcode
+*.xcuserstate
+*.xcworkspacedata
+xcuserdata/
+
+# Secrets
+aiquiz/Secrets.plist
+
+# macOS
+.DS_Store
